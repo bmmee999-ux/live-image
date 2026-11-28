@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+body {
+  font-family: "Noto Sans Thai", "Sarabun", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.sheet {
+  width: 100%;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    margin: 0;
+    padding: 0;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-area {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .sheet-wrap {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    break-after: page;
+    page-break-after: always;
+    width: auto !important;
+  }
+  .sheet-wrap:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  .sheet {
+    width: var(--w) !important;
+    height: var(--h) !important;
+    box-shadow: none !important;
+  }
+}
